@@ -51,4 +51,4 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libpq-dev
       # ⚠ 手順の正本は pooza/ginseng-style。
-      - uses: pooza/ginseng-style/.github/actions/ruby-check@127c2854e76811eeec41e21c7bf262b4a527d2b7 # v1.1.15
+      - uses: pooza/ginseng-style/.github/actions/ruby-check@19506d0db19443974867f03849b6be1fcadf9c9e # v1.1.16
