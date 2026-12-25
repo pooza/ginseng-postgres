@@ -1,6 +1,5 @@
 require 'sequel'
 require 'pg'
-require 'facets/time'
 require 'singleton'
 
 module Ginseng
@@ -41,12 +40,11 @@ module Ginseng
       end
 
       def execute(name, params = {})
-        rows = nil
         sql = nil
-        secs = Time.elapse do
-          sql = create_sql(name, params)
-          rows = @connection.fetch(sql).all.map(&:with_indifferent_access)
-        end
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        sql = create_sql(name, params)
+        rows = @connection.fetch(sql).all.map(&:with_indifferent_access)
+        secs = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         @logger.info(sql: sql, rows: rows.count, seconds: secs.round(3)) if loggable? || slow?(secs)
         return rows
       rescue => e
